@@ -113,9 +113,9 @@
                 // Reducimos un poco la caja de Marisa para que la colisión sea justa (zona central)
                 const hitboxMarisa = {
                     x: jugadorX + 10,
-                    y: jugadorY + 12,
-                    ancho: SPRITE_ANCHO - 20,
-                    alto: SPRITE_ALTO - 20
+                    y: jugadorY + 16,
+                    ancho: 14,
+                    alto: 14
                 };
 
                 const hitboxBala = {
@@ -130,9 +130,8 @@
                     hitboxMarisa.x < hitboxBala.x + hitboxBala.ancho &&
                     hitboxMarisa.x + hitboxMarisa.ancho > hitboxBala.x &&
                     hitboxMarisa.y < hitboxBala.y + hitboxBala.alto &&
-                    hitboxMarisa.y + hitboxMarisa.ancho > hitboxBala.y // Ojo: hitboxMarisa.alto
+                    hitboxMarisa.y + hitboxMarisa.alto > hitboxBala.y
                 ) {
-                    // ¡COLISIÓN DETECTADA! (Por ahora solo reiniciamos la posición para probar)
                     console.log("¡Te dieron!");
                     jugadorX = (ANCHO_PANTALLA / 2) - (SPRITE_ANCHO / 2);
                     jugadorY = ALTO_PANTALLA - 150;
@@ -142,7 +141,6 @@
         }
 
         function crearBalaDesdeEsquina() {
-            // Escogemos al azar una de las 2 esquinas superiores (Izquierda o Derecha)
             let esIzquierda = Math.random() < 0.5;
             let origenX = esIzquierda ? 0 : ANCHO_PANTALLA;
             let origenY = 0;
@@ -163,8 +161,7 @@
         function dibujar() {
             ctx.clearRect(0, 0, ANCHO_PANTALLA, ALTO_PANTALLA);
 
-            // 1. Dibujar Balas Enemigas
-            // (Si aún no cargas el sprite de balas, esto dibuja un círculo rojo temporal para probar)
+            //1.Bala
             ctx.fillStyle = "#ff5555";
             for (let i = 0; i < balasEnemigas.length; i++) {
                 let b = balasEnemigas[i];
@@ -174,7 +171,7 @@
                 ctx.fill();
             }
 
-            // 2. Dibujar a Marisa
+            // 2.Marisa
             let fuenteY = 32;    
             let fuenteX = 0;    
 
@@ -194,7 +191,7 @@
 
             // --- VISUALIZAR LA HITBOX DE MARISA (Para ajustar si es muy justa o muy grande) ---
             ctx.strokeStyle = "rgba(0, 255, 0, 0.6)"; // Verde semi-transparente
-            ctx.strokeRect(jugadorX + 10, jugadorY + 12, SPRITE_ANCHO - 20, SPRITE_ALTO - 20);
+            ctx.strokeRect(jugadorX + 10, jugadorY + 16, 14, 14);
         }
 
         spriteSheet.onload = () => {
