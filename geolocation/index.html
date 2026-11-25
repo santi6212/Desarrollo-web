@@ -1,0 +1,63 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Geolocation básica</title>
+</head>
+<body>
+  <h1>Geolocation</h1>
+
+  <button id="btn-obtener">Obtener ubicación</button>
+  <button id="btn-rastrear">Iniciar rastreo</button>
+  <button id="btn-detener" disabled>Detener</button>
+
+  <p id="estado">Listo.</p>
+  <p id="coords"></p>
+
+  <script>
+    const btnObtener = document.getElementById('btn-obtener');
+    const btnRastrear = document.getElementById('btn-rastrear');
+    const btnDetener = document.getElementById('btn-detener');
+    const estado = document.getElementById('estado');
+    const coords = document.getElementById('coords');
+
+    let watchId = null;
+
+    function exito(pos) {
+      const { latitude, longitude, accuracy } = pos.coords;
+      estado.textContent = 'Ubicación obtenida.';
+      coords.textContent = `Lat: ${latitude.toFixed(6)}, Lng: ${longitude.toFixed(6)} (±${Math.round(accuracy)} m)`;
+    }
+
+    function error(err) {
+      estado.textContent = `Error (${err.code}): ${err.message}`;
+    }
+
+    btnObtener.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        estado.textContent = 'Geolocation no soportado.';
+        return;
+      }
+      estado.textContent = 'Buscando...';
+      navigator.geolocation.getCurrentPosition(exito, error);
+    });
+
+    btnRastrear.addEventListener('click', () => {
+      if (!navigator.geolocation || watchId !== null) return;
+      estado.textContent = 'Rastreando...';
+      btnRastrear.disabled = true;
+      btnDetener.disabled = false;
+      watchId = navigator.geolocation.watchPosition(exito, error);
+    });
+
+    btnDetener.addEventListener('click', () => {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      estado.textContent = 'Rastreo detenido.';
+      btnRastrear.disabled = false;
+      btnDetener.disabled = true;
+    });
+  </script>
+</body>
+</html>
