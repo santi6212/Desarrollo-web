@@ -1,0 +1,62 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reactividad básica</title>
+</head>
+<body>
+  <h1>Reactividad con Proxy</h1>
+
+  <h2>Contador</h2>
+  <button id="btn-menos">-</button>
+  <span id="contador">0</span>
+  <button id="btn-mas">+</button>
+
+  <h2>Texto vinculado</h2>
+  <input id="input-nombre" type="text" placeholder="Escribe algo...">
+  <p>Valor actual: <strong id="texto-nombre"></strong></p>
+
+  <script>
+    const btnMenos = document.getElementById('btn-menos');
+    const btnMas = document.getElementById('btn-mas');
+    const contadorEl = document.getElementById('contador');
+    const inputNombre = document.getElementById('input-nombre');
+    const textoNombreEl = document.getElementById('texto-nombre');
+
+    function actualizarDOM(propiedad, valor) {
+      if (propiedad === 'contador') {
+        contadorEl.textContent = valor;
+      }
+      if (propiedad === 'nombre') {
+        textoNombreEl.textContent = valor;
+      }
+    }
+
+    const estado = new Proxy(
+      { contador: 0, nombre: '' },
+      {
+        set(target, propiedad, valor) {
+          target[propiedad] = valor;
+          actualizarDOM(propiedad, valor);
+          return true;
+        }
+      }
+    );
+
+    btnMenos.addEventListener('click', () => {
+      estado.contador--;
+    });
+
+    btnMas.addEventListener('click', () => {
+      estado.contador++;
+    });
+
+    inputNombre.addEventListener('input', (e) => {
+      estado.nombre = e.target.value;
+    });
+
+    // Sincronizar valores iniciales
+    actualizarDOM('contador', estado.contador);
+    actualizarDOM('nombre', estado.nombre);
+  </script>
+</body>
+</html>
